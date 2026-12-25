@@ -1,1 +1,21 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>???</title><style>
+body{margin:0;min-height:100vh;display:grid;place-content:center;justify-items:center;gap:16px;background:#000;color:#fff;font:18px 'Courier New',monospace}
+input{width:min(320px,80vw);box-sizing:border-box;padding:14px;background:#000;color:#fff;border:2px solid #fff;font:inherit;text-align:center}
+input:focus{background:#fff;color:#000;outline:none}
+#t{font-size:22vw;font-weight:bold;font-variant-numeric:tabular-nums}
+</style></head><body>
+<input id="i" aria-label="Password" placeholder="password" autocomplete="off" autocapitalize="off" autofocus>
+<p id="s" role="status"></p>
+<script>
+const M={"37d4cc4e380b9d4dc8c42ac018dec3c2f58e65b118ef75dadc2d1125857491f6": "8856fded5ff840755674c3a8550a3b4a3fa63aea26f918b8a26b00fe53a087d1894eecee03b701314e72dafc50093e4c", "50b4b069390c1d7966da182649bb2caddb412a2f9012425b5e9ec0ef4ec68545": "ba473a284a2976b3e0a5898530a0437899af66d325f1f106cf004d192b01f1b3bb5f2b2b166338efe5e38e9137aa5f3383f56cd6"};
+const sha=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)));
+i.onkeydown=async e=>{
+  if(e.key!=='Enter')return;
+  const v=i.value.trim().toLowerCase();
+  const x=M[[...await sha(v)].map(b=>b.toString(16).padStart(2,'0')).join('')];
+  if(!x){s.textContent='Password salah';i.select();return}
+  const k=await sha('k:'+v);
+  location.href=x.match(/../g).map((h,n)=>String.fromCharCode(parseInt(h,16)^k[n%32])).join('');
+};
+</script></body></html>
 
